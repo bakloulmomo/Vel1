@@ -1,0 +1,1351 @@
+{
+  "id": "2685eb1f-ea48-4f86-8df5-052ce4321613",
+  "prevId": "59054d0e-2340-440b-b4c7-654045c30320",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.aziende": {
+      "name": "aziende",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "costo_km_mit": {
+          "name": "costo_km_mit",
+          "type": "numeric(6, 3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "minuti_sosta": {
+          "name": "minuti_sosta",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 45
+        },
+        "telefono": {
+          "name": "telefono",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creato_il": {
+          "name": "creato_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "aziende_costo_positivo": {
+          "name": "aziende_costo_positivo",
+          "value": "\"aziende\".\"costo_km_mit\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.cache_percorsi": {
+      "name": "cache_percorsi",
+      "schema": "",
+      "columns": {
+        "da": {
+          "name": "da",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "a": {
+          "name": "a",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "km": {
+          "name": "km",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "minuti": {
+          "name": "minuti",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "geometria": {
+          "name": "geometria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creato_il": {
+          "name": "creato_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "cache_percorsi_da_a_pk": {
+          "name": "cache_percorsi_da_a_pk",
+          "columns": [
+            "da",
+            "a"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.carichi_disponibili": {
+      "name": "carichi_disponibili",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "riferimento": {
+          "name": "riferimento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descrizione": {
+          "name": "descrizione",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cliente": {
+          "name": "cliente",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "visibilita": {
+          "name": "visibilita",
+          "type": "visibilita",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PRIVATO'"
+        },
+        "tipo_allestimento": {
+          "name": "tipo_allestimento",
+          "type": "tipo_allestimento",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "peso_ton": {
+          "name": "peso_ton",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ritiro_cap": {
+          "name": "ritiro_cap",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ritiro_localita": {
+          "name": "ritiro_localita",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ritiro_indirizzo": {
+          "name": "ritiro_indirizzo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ritiro_lat": {
+          "name": "ritiro_lat",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ritiro_lon": {
+          "name": "ritiro_lon",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ritiro_dal": {
+          "name": "ritiro_dal",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ritiro_al": {
+          "name": "ritiro_al",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consegna_cap": {
+          "name": "consegna_cap",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consegna_localita": {
+          "name": "consegna_localita",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consegna_indirizzo": {
+          "name": "consegna_indirizzo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "consegna_lat": {
+          "name": "consegna_lat",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consegna_lon": {
+          "name": "consegna_lon",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consegna_dal": {
+          "name": "consegna_dal",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consegna_al": {
+          "name": "consegna_al",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ricavo_stimato_eur": {
+          "name": "ricavo_stimato_eur",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stato": {
+          "name": "stato",
+          "type": "stato_carico",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'DISPONIBILE'"
+        },
+        "simulato": {
+          "name": "simulato",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "creato_il": {
+          "name": "creato_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "carichi_tenant_stato": {
+          "name": "carichi_tenant_stato",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "stato",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "carichi_disponibili_tenant_id_aziende_id_fk": {
+          "name": "carichi_disponibili_tenant_id_aziende_id_fk",
+          "tableFrom": "carichi_disponibili",
+          "tableTo": "aziende",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "carichi_tenant_id": {
+          "name": "carichi_tenant_id",
+          "nullsNotDistinct": false,
+          "columns": [
+            "tenant_id",
+            "id"
+          ]
+        },
+        "carichi_tenant_riferimento": {
+          "name": "carichi_tenant_riferimento",
+          "nullsNotDistinct": false,
+          "columns": [
+            "tenant_id",
+            "riferimento"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "carichi_peso_positivo": {
+          "name": "carichi_peso_positivo",
+          "value": "\"carichi_disponibili\".\"peso_ton\" > 0"
+        },
+        "carichi_finestre": {
+          "name": "carichi_finestre",
+          "value": "\"carichi_disponibili\".\"ritiro_dal\" <= \"carichi_disponibili\".\"ritiro_al\" and \"carichi_disponibili\".\"consegna_dal\" <= \"carichi_disponibili\".\"consegna_al\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.import_logs": {
+      "name": "import_logs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "utente_id": {
+          "name": "utente_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "tipo_import",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome_file": {
+          "name": "nome_file",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "righe_importate": {
+          "name": "righe_importate",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "righe_scartate": {
+          "name": "righe_scartate",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scarti": {
+          "name": "scarti",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creato_il": {
+          "name": "creato_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "import_tenant": {
+          "name": "import_tenant",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "creato_il",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "import_logs_tenant_id_aziende_id_fk": {
+          "name": "import_logs_tenant_id_aziende_id_fk",
+          "tableFrom": "import_logs",
+          "tableTo": "aziende",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "import_utente_fk": {
+          "name": "import_utente_fk",
+          "tableFrom": "import_logs",
+          "tableTo": "utenti",
+          "columnsFrom": [
+            "tenant_id",
+            "utente_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.incastri_proposti": {
+      "name": "incastri_proposti",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "viaggio_id": {
+          "name": "viaggio_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "carico_id": {
+          "name": "carico_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stato": {
+          "name": "stato",
+          "type": "stato_incastro",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PROPOSTO'"
+        },
+        "km_base": {
+          "name": "km_base",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "km_con_deviazione": {
+          "name": "km_con_deviazione",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "deviazione_km": {
+          "name": "deviazione_km",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "minuti_extra": {
+          "name": "minuti_extra",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "minuti_soste": {
+          "name": "minuti_soste",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "minuti_guida": {
+          "name": "minuti_guida",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "km_vuoto_evitati": {
+          "name": "km_vuoto_evitati",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "costo_km_mit": {
+          "name": "costo_km_mit",
+          "type": "numeric(6, 3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "costo_extra_eur": {
+          "name": "costo_extra_eur",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ricavo_stimato_eur": {
+          "name": "ricavo_stimato_eur",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "margine_netto_eur": {
+          "name": "margine_netto_eur",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cronotachigrafo": {
+          "name": "cronotachigrafo",
+          "type": "stato_cronotachigrafo",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fonte_percorso": {
+          "name": "fonte_percorso",
+          "type": "fonte_percorso",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "arrivo_ritiro": {
+          "name": "arrivo_ritiro",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "arrivo_consegna": {
+          "name": "arrivo_consegna",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "arrivo_rientro": {
+          "name": "arrivo_rientro",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "messaggio_whatsapp": {
+          "name": "messaggio_whatsapp",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "avvisato_il": {
+          "name": "avvisato_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deciso_da": {
+          "name": "deciso_da",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deciso_il": {
+          "name": "deciso_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creato_il": {
+          "name": "creato_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "incastri_un_approvato_viaggio": {
+          "name": "incastri_un_approvato_viaggio",
+          "columns": [
+            {
+              "expression": "viaggio_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"incastri_proposti\".\"stato\" = 'APPROVATO'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "incastri_un_approvato_carico": {
+          "name": "incastri_un_approvato_carico",
+          "columns": [
+            {
+              "expression": "carico_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"incastri_proposti\".\"stato\" = 'APPROVATO'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "incastri_tenant_stato": {
+          "name": "incastri_tenant_stato",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "stato",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "incastri_proposti_tenant_id_aziende_id_fk": {
+          "name": "incastri_proposti_tenant_id_aziende_id_fk",
+          "tableFrom": "incastri_proposti",
+          "tableTo": "aziende",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "incastri_viaggio_fk": {
+          "name": "incastri_viaggio_fk",
+          "tableFrom": "incastri_proposti",
+          "tableTo": "viaggi_attivi",
+          "columnsFrom": [
+            "tenant_id",
+            "viaggio_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "incastri_carico_fk": {
+          "name": "incastri_carico_fk",
+          "tableFrom": "incastri_proposti",
+          "tableTo": "carichi_disponibili",
+          "columnsFrom": [
+            "tenant_id",
+            "carico_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "incastri_deciso_da_fk": {
+          "name": "incastri_deciso_da_fk",
+          "tableFrom": "incastri_proposti",
+          "tableTo": "utenti",
+          "columnsFrom": [
+            "tenant_id",
+            "deciso_da"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "incastri_viaggio_carico": {
+          "name": "incastri_viaggio_carico",
+          "nullsNotDistinct": false,
+          "columns": [
+            "viaggio_id",
+            "carico_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.mezzi": {
+      "name": "mezzi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "targa": {
+          "name": "targa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_allestimento": {
+          "name": "tipo_allestimento",
+          "type": "tipo_allestimento",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "portata_max_ton": {
+          "name": "portata_max_ton",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "costo_km_mit": {
+          "name": "costo_km_mit",
+          "type": "numeric(6, 3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "simulato": {
+          "name": "simulato",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "mezzi_tenant_id_aziende_id_fk": {
+          "name": "mezzi_tenant_id_aziende_id_fk",
+          "tableFrom": "mezzi",
+          "tableTo": "aziende",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "mezzi_tenant_id": {
+          "name": "mezzi_tenant_id",
+          "nullsNotDistinct": false,
+          "columns": [
+            "tenant_id",
+            "id"
+          ]
+        },
+        "mezzi_tenant_targa": {
+          "name": "mezzi_tenant_targa",
+          "nullsNotDistinct": false,
+          "columns": [
+            "tenant_id",
+            "targa"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "mezzi_portata_positiva": {
+          "name": "mezzi_portata_positiva",
+          "value": "\"mezzi\".\"portata_max_ton\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.sessioni": {
+      "name": "sessioni",
+      "schema": "",
+      "columns": {
+        "token_hash": {
+          "name": "token_hash",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "utente_id": {
+          "name": "utente_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scade_il": {
+          "name": "scade_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "sessioni_utente": {
+          "name": "sessioni_utente",
+          "columns": [
+            {
+              "expression": "utente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "sessioni_utente_id_utenti_id_fk": {
+          "name": "sessioni_utente_id_utenti_id_fk",
+          "tableFrom": "sessioni",
+          "tableTo": "utenti",
+          "columnsFrom": [
+            "utente_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.utenti": {
+      "name": "utenti",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ruolo": {
+          "name": "ruolo",
+          "type": "ruolo",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "telefono": {
+          "name": "telefono",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attivo": {
+          "name": "attivo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "creato_il": {
+          "name": "creato_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "utenti_tenant_id_aziende_id_fk": {
+          "name": "utenti_tenant_id_aziende_id_fk",
+          "tableFrom": "utenti",
+          "tableTo": "aziende",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "utenti_email_unique": {
+          "name": "utenti_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        },
+        "utenti_tenant_id": {
+          "name": "utenti_tenant_id",
+          "nullsNotDistinct": false,
+          "columns": [
+            "tenant_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.viaggi_attivi": {
+      "name": "viaggi_attivi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "riferimento": {
+          "name": "riferimento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mezzo_id": {
+          "name": "mezzo_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "autista_id": {
+          "name": "autista_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scarico_cap": {
+          "name": "scarico_cap",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scarico_localita": {
+          "name": "scarico_localita",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scarico_lat": {
+          "name": "scarico_lat",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scarico_lon": {
+          "name": "scarico_lon",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rientro_cap": {
+          "name": "rientro_cap",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rientro_localita": {
+          "name": "rientro_localita",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rientro_lat": {
+          "name": "rientro_lat",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rientro_lon": {
+          "name": "rientro_lon",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "disponibile_dal": {
+          "name": "disponibile_dal",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rientro_entro": {
+          "name": "rientro_entro",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ore_guida_residue": {
+          "name": "ore_guida_residue",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "copertura": {
+          "name": "copertura",
+          "type": "copertura_rientro",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "portata_residua_ton": {
+          "name": "portata_residua_ton",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "simulato": {
+          "name": "simulato",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "creato_il": {
+          "name": "creato_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "viaggi_autista": {
+          "name": "viaggi_autista",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "autista_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "viaggi_attivi_tenant_id_aziende_id_fk": {
+          "name": "viaggi_attivi_tenant_id_aziende_id_fk",
+          "tableFrom": "viaggi_attivi",
+          "tableTo": "aziende",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "viaggi_mezzo_fk": {
+          "name": "viaggi_mezzo_fk",
+          "tableFrom": "viaggi_attivi",
+          "tableTo": "mezzi",
+          "columnsFrom": [
+            "tenant_id",
+            "mezzo_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "viaggi_autista_fk": {
+          "name": "viaggi_autista_fk",
+          "tableFrom": "viaggi_attivi",
+          "tableTo": "utenti",
+          "columnsFrom": [
+            "tenant_id",
+            "autista_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "viaggi_tenant_id": {
+          "name": "viaggi_tenant_id",
+          "nullsNotDistinct": false,
+          "columns": [
+            "tenant_id",
+            "id"
+          ]
+        },
+        "viaggi_tenant_riferimento": {
+          "name": "viaggi_tenant_riferimento",
+          "nullsNotDistinct": false,
+          "columns": [
+            "tenant_id",
+            "riferimento"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "viaggi_ore_guida": {
+          "name": "viaggi_ore_guida",
+          "value": "\"viaggi_attivi\".\"ore_guida_residue\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.tipo_allestimento": {
+      "name": "tipo_allestimento",
+      "schema": "public",
+      "values": [
+        "CENTINATO",
+        "SCARRABILE",
+        "AGRICOLO",
+        "FRIGO"
+      ]
+    },
+    "public.copertura_rientro": {
+      "name": "copertura_rientro",
+      "schema": "public",
+      "values": [
+        "VUOTO",
+        "PARZIALE",
+        "PIENO"
+      ]
+    },
+    "public.stato_cronotachigrafo": {
+      "name": "stato_cronotachigrafo",
+      "schema": "public",
+      "values": [
+        "OK",
+        "AL_LIMITE"
+      ]
+    },
+    "public.fonte_percorso": {
+      "name": "fonte_percorso",
+      "schema": "public",
+      "values": [
+        "OSRM",
+        "STIMA"
+      ]
+    },
+    "public.ruolo": {
+      "name": "ruolo",
+      "schema": "public",
+      "values": [
+        "ADMIN",
+        "TRAFFICO",
+        "AUTISTA"
+      ]
+    },
+    "public.stato_carico": {
+      "name": "stato_carico",
+      "schema": "public",
+      "values": [
+        "DISPONIBILE",
+        "ASSEGNATO"
+      ]
+    },
+    "public.stato_incastro": {
+      "name": "stato_incastro",
+      "schema": "public",
+      "values": [
+        "PROPOSTO",
+        "APPROVATO",
+        "SCARTATO",
+        "SUPERATO"
+      ]
+    },
+    "public.tipo_import": {
+      "name": "tipo_import",
+      "schema": "public",
+      "values": [
+        "VIAGGI",
+        "CARICHI"
+      ]
+    },
+    "public.visibilita": {
+      "name": "visibilita",
+      "schema": "public",
+      "values": [
+        "PRIVATO",
+        "POOL_LOCALE"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

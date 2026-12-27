@@ -1,0 +1,40 @@
+# docker compose up --build                 app + PostgreSQL
+# docker compose --profile osrm up --build  anche OSRM locale (prima prepara la mappa: vedi README)
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      DATABASE_URL: postgres://vel:${POSTGRES_PASSWORD:?imposta POSTGRES_PASSWORD nel file .env}@db:5432/vel
+      OSRM_URL: ${OSRM_URL:-}
+      FATTORE_TEMPO_CAMION: ${FATTORE_TEMPO_CAMION:-1.25}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_ESTRAZIONE: ${AI_ESTRAZIONE:-true}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: vel
+      POSTGRES_DB: vel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?imposta POSTGRES_PASSWORD nel file .env}
+    volumes: ["dati-postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vel -d vel"]
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+
+  osrm:
+    profiles: [osrm]
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    command: osrm-routed --algorithm mld /data/italy-latest.osrm
+    volumes: ["./osrm-data:/data"]
+    restart: unless-stopped
+
+volumes:
+  dati-postgres:
